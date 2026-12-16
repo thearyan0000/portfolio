@@ -297,3 +297,54 @@ img.in{opacity:1}
 .pc-b img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .pc-b:hover img{transform:scale(1.012)}
 @media (max-width:760px){.pc-h{grid-template-columns:minmax(0,1fr)}.pc-h .k{display:none}}
+
+/* ── mobile pass ─────────────────────────────────────────────────────── */
+html{-webkit-text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+/* a ratio plus a min-height can force a tile wider than its column */
+.masonry.outs .im[style*="/"]{min-height:0}
+/* hover zooms only where there is a hover */
+@media (hover:none){.tile:hover img,.feat-im:hover img,.pc-b:hover img{transform:none}}
+/* camera: on touch screens it waits for a tap, so a swipe over it still scrolls the page */
+.cam{position:relative}
+.cam-tap,.cam-done{display:none}
+@media (pointer:coarse){
+  .cam-tap{display:flex;position:absolute;inset:0;z-index:2;align-items:flex-end;justify-content:center;padding:0 0 16px;background:transparent;text-align:center}
+  .cam-tap span{font:500 12px var(--mono);text-transform:uppercase;background:var(--ink);color:#fff;padding:12px 18px}
+  .cam.on .cam-tap{display:none}
+  .cam-done{display:none}
+  .cam.on .cam-done{display:block;position:absolute;right:8px;top:8px;z-index:2;font:500 12px var(--mono);text-transform:uppercase;background:var(--ink);color:#fff;padding:0 14px;min-height:40px}
+}
+@media (max-width:1000px){
+  /* bio reads top to bottom: name, photo, text, lists, camera, form */
+  .bio .pic{order:1}.bio-cols{order:2}.bio .cam{order:3}.bio .contact{order:4}
+}
+@media (max-width:760px){
+  main{padding-top:68px}
+  .wk-head{padding-top:28px}
+  .wk-head h1{font-size:clamp(30px,9vw,40px)}
+  .td-intro,.st{padding-top:28px}
+  /* bigger tap targets for small text links */
+  footer{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  footer a{display:inline-block;padding:12px 0;margin-left:20px}
+  footer span:first-child{padding:12px 0}
+  .pc-h .lk a,.links a,.bio ul.plain a,.lb .meta a{display:inline-block;padding:12px 0}
+  .pc-h .lk{margin-top:2px}
+  .bio ul.plain{gap:4px 22px}
+  .pc-b{max-width:none!important}
+  .bio .cam iframe{height:min(420px,62svh)}
+  .bio .nm h1{font-size:40px}
+  .contact form{gap:22px}
+  .send{width:100%;text-align:center}
+  .chrome.open .menu{color:var(--ink)}
+  .home .panel{bottom:max(8px,env(safe-area-inset-bottom))}
+  /* lightbox: full-width media, bigger controls, swipe hint */
+  .lb .bar{padding:10px 16px}
+  .lb .stage{padding:0}
+  .lb .media{width:100%}
+  .lb .media[style*="aspect-ratio"]{width:auto;max-width:100%;height:min(100%,calc(100svh - 190px))}
+  .lb .media.free img{max-width:100vw}
+  .lb .meta{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  .lb .meta::after{content:"Swipe for next";font:400 11px var(--mono);color:var(--mute)}
+  .xindex li{padding:9px 0}
+}

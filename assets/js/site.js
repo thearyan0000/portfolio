@@ -20,7 +20,9 @@
   // left column: panels start 5px under the name + nav boxes, whatever their rendered height
   const setChrome = () => { const c = $('#chrome'); if (c) document.documentElement.style.setProperty('--chrome-b', Math.round(c.getBoundingClientRect().bottom) + 'px'); };
   setChrome(); addEventListener('resize', setChrome); if (document.fonts) document.fonts.ready.then(setChrome);
-  $('#menu').onclick = () => { const o = $('#chrome').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); };
+  const setMenu = o => { $('#chrome').classList.toggle('open', o); $('#menu').setAttribute('aria-expanded', o); $('#menu').textContent = o ? 'Close' : 'Menu'; };
+  $('#menu').onclick = e => { e.stopPropagation(); setMenu(!$('#chrome').classList.contains('open')); };
+  document.addEventListener('pointerdown', e => { if ($('#chrome').classList.contains('open') && !e.target.closest('#chrome')) setMenu(false); });
   const C = S.contact;
   document.body.insertAdjacentHTML('beforeend', `<footer><span>© ${S.year} by ${esc(S.name)}.</span><span>${[['Vimeo', C.vimeo], ['GitHub', C.github], ['Instagram', C.instagram]].filter(x => x[1]).map(([l, u]) => ext(u, l)).join('')}</span></footer>`);
 
@@ -80,6 +82,11 @@
       $('#lb-x').onclick = close; $('#lb-p').onclick = () => show(LB.i - 1); $('#lb-nx').onclick = () => show(LB.i + 1);
       document.onkeydown = e => { if (!LB) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(LB.i + 1); if (e.key === 'ArrowLeft') show(LB.i - 1); };
       $('#lb-x').focus();
+      const st = $('#lb .stage'); let t0 = null;
+      st.ontouchstart = e => { if (e.touches.length === 1) t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY }; };
+      st.ontouchend = e => { if (!t0 || !LB) return; const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y; t0 = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) show(LB.i + (dx < 0 ? 1 : -1));
+        else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.4) close(); };
     };
   };
   const tile = (it, i, n) => `
@@ -170,7 +177,10 @@
           <div class="add">Export from ${esc(p.title)}, put it in Drive or assets/img/index00/, list it in content.js</div>
         </div>
       </section>`).join('')}`;
+    const phone = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+    if (phone) main.querySelectorAll('.go').forEach(b => b.textContent = b.textContent.replace(/ here$/, '') + ' ↗');
     main.querySelectorAll('.go').forEach(b => b.onclick = () => {
+      if (phone) { window.open(b.dataset.url, '_blank', 'noopener'); return; }
       const box = b.parentNode;
       box.innerHTML = `<iframe src="${esc(b.dataset.url)}" title="Index 00" allow="fullscreen; clipboard-write" loading="eager"></iframe>`;
       box.classList.add('live');
@@ -220,6 +230,8 @@
           <figure class="pic"><img src="${esc(B.image)}" alt="${esc(B.imageCaption)}" onerror="this.parentNode.style.display='none'"></figure>
           <section class="cam" aria-label="AC-26 camera">
             <iframe src="assets/camera/index.html" title="AC-26 camera. Drag to turn, E to take it apart." loading="lazy" allow="autoplay"></iframe>
+            <button class="cam-tap" type="button" aria-label="Use the 3D camera"><span>Tap to play with the camera</span></button>
+            <button class="cam-done" type="button">Done</button>
           </section>
           <div class="bio-cols">
             <p class="txt">${esc(B.text)}</p>
@@ -246,6 +258,8 @@
     { const cam = $('.cam'), b = document.body; let over = false, inside = false;
       const set = () => { b.dataset.stripPause = (over || inside) ? '1' : '0'; };
       if (cam) {
+        $('.cam-tap').onclick = () => cam.classList.add('on');
+        $('.cam-done').onclick = () => cam.classList.remove('on');
         cam.addEventListener('mouseenter', () => { over = true; set(); });
         cam.addEventListener('mouseleave', () => { over = false; set(); });
         addEventListener('blur', () => setTimeout(() => { inside = document.activeElement?.tagName === 'IFRAME'; set(); }));
