@@ -129,7 +129,7 @@ img.in{opacity:1}
 .td-intro p{font:500 14px/1.5 var(--sans);margin:16px 0 0}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0;border-top:1px solid var(--rule);padding-top:12px}
 .facts dd{margin:0;font:500 14px/1.45 var(--sans)}
-.field{position:relative;background:#000;aspect-ratio:21/9;min-height:320px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.field{position:relative;background:#000;aspect-ratio:21/9;min-height:320px;min-width:0;width:100%;overflow:hidden;cursor:grab;touch-action:pan-y}
 .field:active{cursor:grabbing}
 .field canvas{position:absolute;inset:0;width:100%;height:100%}
 .field .hud{position:absolute;left:14px;right:14px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:400 12px/1.4 var(--mono);color:#9a9a9a;pointer-events:none}
@@ -204,6 +204,7 @@ img.in{opacity:1}
 
 /* ── tablet ── */
 @media (max-width:1100px){
+  .field{aspect-ratio:16/10}
   .t4{grid-template-columns:repeat(3,minmax(0,1fr))}
   .xindex{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feat,.proj{grid-template-columns:minmax(0,1fr)}

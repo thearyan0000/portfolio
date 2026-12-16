@@ -46,7 +46,7 @@
   const embed = (it, { autoplay = false } = {}) => {
     if (it.vimeo) return `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(it.vimeo)}?${autoplay ? 'autoplay=1&' : ''}title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(it.title)}"></iframe>`;
     if (it.youtube) return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.youtube)}?${autoplay ? 'autoplay=1&' : ''}rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(it.title)}"></iframe>`;
-    if (it.src) return `<video src="${esc(it.src)}" ${autoplay ? 'autoplay' : ''} muted loop playsinline controls></video>`;
+    if (it.src) return `<video src="${esc(it.src)}"${it.poster ? ` poster="${esc(it.poster)}"` : ''} ${autoplay ? 'autoplay' : ''} muted loop playsinline controls preload="metadata"></video>`;
     return '';
   };
   const watch = it => it.vimeo ? `https://vimeo.com/${it.vimeo}` : it.youtube ? `https://youtu.be/${it.youtube}` : '';
