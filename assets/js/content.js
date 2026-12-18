@@ -106,13 +106,11 @@ window.SITE = {
       {
         title: 'INDEX 00',
         sub: 'Material Studies — an experimental texture editor',
-        url: 'https://thearyan0000.github.io/Index00/',
-        source: 'https://github.com/thearyan0000/Index00',
+        url: 'https://index00.chaudharyaryan1503.workers.dev/',
         cover: 'assets/img/index00/material-study-cord.jpg',
-        status: 'Version 1.2.0 — in development, released in versions',
-        text: 'A browser tool for mesh, texture and print-process studies.',
-        features: ['Mesh materials — Toilé, Cord, Esprit, Veil, Bloom, Snag, Embroider', 'Repeat modes — free, mirror, doily, edging, all-over',
-                   'Film grain, moiré (watered silk, halftone, lines), 12 archival tones', 'Light setups and cloth — satin, felt, herringbone wool', 'Image import, blend modes, 16:9 and 9:16, export'],
+        status: 'Version 1.12 — free to use',
+        text: 'A browser tool for mesh, lace, texture and print-process studies, with a wall view that hangs your artwork on a canvas in a studio.',
+        features: ['Mesh and lace drawing — Toilé, Cord, Esprit, Veil, Bloom, Snag, Embroider', 'Material canvases — linen, denim, leather, painted plaster, blueprint', 'Brushes — barbed wire, press, palette knife', 'Wall view — your art on a stretched canvas, move the light, export a render', 'Film grain, moiré, blend modes, image import, export'],
         // Outputs — from the Drive folder "Art Work". drive: 'FILE_ID' loads the image straight from Google Drive
         // (the file must stay shared as "Anyone with the link"). Local files work too: { src: 'assets/img/index00/x.jpg' }
         outputs: [
