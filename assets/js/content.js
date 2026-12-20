@@ -106,7 +106,7 @@ window.SITE = {
       {
         title: 'INDEX 00',
         sub: 'Material Studies — an experimental texture editor',
-        url: 'https://index00.chaudharyaryan1503.workers.dev/',
+        url: 'https://index00.studio00.workers.dev/',
         cover: 'assets/img/index00/material-study-cord.jpg',
         status: 'Version 1.12 — free to use',
         text: 'A browser tool for mesh, lace, texture and print-process studies, with a wall view that hangs your artwork on a canvas in a studio.',
