@@ -101,19 +101,18 @@ window.SITE = {
   /* ── Code ── */
   code: {
     title: 'Code',
-    text: 'Tools for image-making, built for the browser.',
+    text: '',
     projects: [
       {
         title: 'INDEX 00',
-        sub: 'Material Studies — an experimental texture editor',
+        sub: 'Experimental texture tool',
         url: 'https://index00.studio00.workers.dev/',
         cover: 'assets/img/index00/intro-poster.jpg',
         coverVideo: 'assets/video/index00-intro.mp4',
         status: 'Free to use',
-        text: 'An experimental texture tool for artists, fashion designers, filmmakers and visual creatives. A space to draw, distort, explore materials and make unexpected textures, with a wall view that hangs your work on a canvas in a studio.',
-        features: ['Mesh and lace drawing — Toilé, Cord, Esprit, Veil, Bloom, Snag, Embroider', 'Material canvases — linen, denim, leather, painted plaster, blueprint', 'Brushes — barbed wire, press, palette knife', 'Wall view — your art on a stretched canvas, move the light, export a render', 'Film grain, moiré, blend modes, image import, export'],
-        // Outputs — from the Drive folder "Art Work". drive: 'FILE_ID' loads the image straight from Google Drive
-        // (the file must stay shared as "Anyone with the link"). Local files work too: { src: 'assets/img/index00/x.jpg' }
+        text: 'An experimental texture tool for artists, fashion designers, filmmakers and visual creatives. Draw, distort and explore materials.',
+        features: ['Lace and mesh drawing', 'Cloth, paper, leather and plaster', 'Press, wire and palette knife brushes', 'Blend modes over your own images', 'Grain, moiré, export'],
+        wall: { src: 'assets/img/index00/wall-view.jpg', small: 'assets/img/index00/wall-view-1200.jpg', ratio: '16/9', text: 'Hang your piece on a wall, move the light, export the render.' },
         outputs: [
           { drive: '1kJH5EYA1CMaOZz5i4btXN6cMPvIei4jb', caption: 'Piece 01', ratio: '600/1068' },
           { drive: '1SLvZaNYT0ouHx3XK4xJiw7fbM6GI6RRO', caption: 'Piece 02', ratio: '600/1066' },

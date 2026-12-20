@@ -350,3 +350,5 @@ a,button{-webkit-tap-highlight-color:transparent}
   .xindex li{padding:9px 0}
 }
 .launch:has(video) .go{top:auto;bottom:24px;transform:translateX(-50%)}
+.wall{margin:0}.wall img{display:block;width:100%;height:auto;background:#111;opacity:0;transition:opacity .5s}.wall figcaption{margin-top:12px;font:400 12px/1.6 var(--mono);color:var(--mute)}
+.wall img.in{opacity:1}

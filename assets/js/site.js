@@ -170,6 +170,9 @@
           <p class="links">${ext(p.url, 'Open full screen')}${p.source ? ext(p.source, 'Source') : ''}</p>
         </div>
       </section>
+      ${p.wall ? `<section class="sec"><div class="sec-h"><h2>Wall view</h2></div>
+        <figure class="wall"><img src="${esc(p.wall.src)}" srcset="${esc(p.wall.small)} 1200w, ${esc(p.wall.src)} 2400w" sizes="(max-width: 760px) 100vw, 75vw" alt="${esc(p.title)} wall view: a finished piece hung on a marble wall" loading="lazy" decoding="async" style="aspect-ratio:${esc(p.wall.ratio)}" onload="this.classList.add('in')"><figcaption>${esc(p.wall.text)}</figcaption></figure>
+      </section>` : ''}
       <section class="sec"><div class="sec-h"><h2>${esc(p.title)} Outputs</h2><span>${pad(p.outputs.length)}</span></div>
         <div class="masonry outs" data-p="${pi}">${p.outputs.map((o, i) => `
           <button class="tile" data-i="${i}"><div class="im" style="aspect-ratio:${o.ratio ? esc(o.ratio) : 'auto'}"><img src="${esc(pic(o, 600))}" alt="${esc(p.title)} output ${i + 1}" loading="lazy" decoding="async" width="600" onload="this.classList.add('in')"></div>
