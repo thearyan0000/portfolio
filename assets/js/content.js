@@ -107,9 +107,10 @@ window.SITE = {
         title: 'INDEX 00',
         sub: 'Material Studies — an experimental texture editor',
         url: 'https://index00.studio00.workers.dev/',
-        cover: 'assets/img/index00/material-study-cord.jpg',
-        status: 'Version 1.12 — free to use',
-        text: 'A browser tool for mesh, lace, texture and print-process studies, with a wall view that hangs your artwork on a canvas in a studio.',
+        cover: 'assets/img/index00/intro-poster.jpg',
+        coverVideo: 'assets/video/index00-intro.mp4',
+        status: 'Free to use',
+        text: 'An experimental texture tool for artists, fashion designers, filmmakers and visual creatives. A space to draw, distort, explore materials and make unexpected textures, with a wall view that hangs your work on a canvas in a studio.',
         features: ['Mesh and lace drawing — Toilé, Cord, Esprit, Veil, Bloom, Snag, Embroider', 'Material canvases — linen, denim, leather, painted plaster, blueprint', 'Brushes — barbed wire, press, palette knife', 'Wall view — your art on a stretched canvas, move the light, export a render', 'Film grain, moiré, blend modes, image import, export'],
         // Outputs — from the Drive folder "Art Work". drive: 'FILE_ID' loads the image straight from Google Drive
         // (the file must stay shared as "Anyone with the link"). Local files work too: { src: 'assets/img/index00/x.jpg' }

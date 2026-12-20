@@ -160,7 +160,7 @@
       ${K.projects.map((p, pi) => `
       <section class="proj">
         <div class="launch" id="launch-${pi}">
-          <img src="${esc(p.cover)}" alt="${esc(p.title)} output" class="in">
+          ${p.coverVideo ? `<video src="${esc(p.coverVideo)}" poster="${esc(p.cover)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.title)} intro" class="in"></video>` : `<img src="${esc(p.cover)}" alt="${esc(p.title)} output" class="in">`}
           <button class="go" data-url="${esc(p.url)}">Launch ${esc(p.title)} here</button>
         </div>
         <div class="proj-tx">
