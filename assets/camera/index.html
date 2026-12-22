@@ -3129,7 +3129,8 @@ class Gadget {
     if (params.has('explode')) this.explode = this.explodeTarget = Number(params.get('explode') || 1);
     let last = performance.now();
     const loop = (now) => {
-      const dt = Math.min((now - last) / 1000, 1 / 20);
+      // a late first frame can carry a time from before start(): never step backwards
+      const dt = Math.max(0, Math.min((now - last) / 1000, 1 / 20));
       last = now;
       this.frame(dt);
       requestAnimationFrame(loop);

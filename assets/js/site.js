@@ -232,7 +232,7 @@
         <div class="bio-main">
           <figure class="pic"><img src="${esc(B.image)}" alt="${esc(B.imageCaption)}" onerror="this.parentNode.style.display='none'"></figure>
           <section class="cam" aria-label="AC-26 camera">
-            <iframe src="assets/camera/index.html" title="AC-26 camera. Drag to turn, E to take it apart." loading="lazy" allow="autoplay"></iframe>
+            <iframe src="assets/camera/index.html?v=20261223" title="AC-26 camera. Drag to turn, E to take it apart." loading="lazy" allow="autoplay"></iframe>
             <button class="cam-tap" type="button" aria-label="Use the 3D camera"><span>Tap to play with the camera</span></button>
             <button class="cam-done" type="button">Done</button>
           </section>
