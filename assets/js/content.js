@@ -202,6 +202,6 @@ window.SITE = {
     imageCaption: 'Stranger (Gyambo), 2026',
     text: 'Aryan Chaudhary is an Indian filmmaker, director, and audio-visual experimentalist from Dehradun, Uttarakhand. A graduate of the Indian Institute of Technology (IIT) Roorkee with a degree in Engineering Physics, he blends cinematic storytelling with experimental sound and visual design. His work explores themes of identity, youth, resilience, and self-discovery through atmospheric narratives and emotionally driven imagery. His directorial debut, Stranger (Gyambo), was produced for Esports IITR and was officially selected for the 2026 Call Sheet by Montage showcase. Inspired by music, contemporary culture, and independent cinema, Aryan continues to create films that prioritize mood, authenticity, and human emotion.',
     education: ['2022-2026 — Indian Institute of Technology Roorkee, Engineering Physics'],
-    selects: ['STRANGER/GYAMBO — Official Selection, Call Sheet by Montage 2026']
+    selects: ['STRANGER/\u200BGYAMBO — Official Selection, Call Sheet by Montage 2026']
   }
 };

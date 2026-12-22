@@ -32,7 +32,7 @@ html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink
 .st-ui { position: fixed; inset: 0; pointer-events: none; }
 .st-ui > * { pointer-events: auto; }
 
-.st-title { position: absolute; left: var(--gutter); top: var(--gutter); margin: 0; pointer-events: none; }
+.st-title { position: absolute; left: var(--gutter); top: var(--gutter); margin: 0; pointer-events: none; max-width: calc(100vw - 2 * var(--gutter) - 172px); } /* clear of the two buttons */
 .st-title b { display: block; font: 600 13px var(--sans); letter-spacing: 0.01em; }
 .st-title span { display: block; margin-top: 4px; font: 500 10.5px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 
