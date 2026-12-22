@@ -8,9 +8,8 @@ const strip = canvas?.id === 'side';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!canvas || (strip && getComputedStyle(canvas).display === 'none')) await new Promise(() => {});   // phones: no strip — stop here quietly
 
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); }
-catch (e) { canvas.remove(); throw e; }
+// Without WebGL this throws and the canvas keeps its still image from site.css
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 const dpr = Math.min(devicePixelRatio || 1, 1.5);
 renderer.setPixelRatio(dpr);
 
@@ -83,7 +82,15 @@ function resize() {
   viewMat.uniforms.res.value.set(w * dpr, h * dpr);
 }
 resize();
-addEventListener('resize', resize);
+// Rebuild once the window settles; a phone's address bar sliding away is not worth restarting for.
+let seen = [innerWidth, innerHeight], settle = 0;
+addEventListener('resize', () => {
+  clearTimeout(settle);
+  settle = setTimeout(() => {
+    if (innerWidth === seen[0] && Math.abs(innerHeight - seen[1]) < 120) return;
+    seen = [innerWidth, innerHeight]; resize(); if (!still) warm();
+  }, 150);
+});
 
 // pointer: brush strength follows speed; an idle "ghost" keeps the image alive
 const target = new THREE.Vector2(.5, .5), last = new THREE.Vector2(.5, .5);
@@ -96,7 +103,20 @@ addEventListener('pointermove', e => {
 let kick = 0;                                                      // scrolling the page stirs the strip
 addEventListener('scroll', () => { kick = Math.min(1, kick + .08); }, { passive: true });
 
-const t0 = performance.now();
+// The loop builds up from black, so run it ahead before the first picture is shown.
+const WARM = 90;
+function warm() {
+  quad.material = simMat; simMat.uniforms.power.value = 0;
+  for (let i = 0; i < WARM; i++) {
+    simMat.uniforms.t.value = i / 60; simMat.uniforms.prev.value = A.texture;
+    renderer.setRenderTarget(B); renderer.render(scene, cam); [A, B] = [B, A];
+  }
+  renderer.setRenderTarget(null);
+}
+if (!still) warm();
+canvas.addEventListener('webglcontextrestored', () => { resize(); warm(); });
+
+const t0 = performance.now() - WARM * 1000 / 60;
 function frame(now) {
   const t = (now - t0) / 1000;
   idle += 1 / 60;
